@@ -1,0 +1,545 @@
+// 全局重置样式：清除所有元素的默认外边距和内边距
+*{
+    margin: 0;    
+    // 清除外边距
+    padding: 0;    
+    // 清除内边距
+    box-sizing: border-box;    
+    // 盒模型设为 border-box，宽高包含边框和内边距 
+    font-family: "Microsoft Yahei",sans-serif;    
+    // 设置全局字体为微软雅黑，无衬线备用
+}
+// 导航栏容器：控制整体横向排列
+.nav{
+    display: flex;
+    // 开启弹性布局，让子元素横向排列在同一行 
+    align-items: center;
+    // 子元素在垂直方向居中对齐 
+    padding: 12px 100px;
+
+    // 上下内边距12px，左右内边距30px 
+    border-bottom: 1px solid#eee;
+    // 底部添加1px浅灰色分隔线
+}
+// 左侧 Logo 文字“VMALL 华为商城” 
+.logo{
+    font-weight: bold;
+    // 字体加粗 
+    font-size: 18px;
+    // 字号18px
+    margin-right: 30px;
+    // 右侧留出30px间距，和后面的链接分开
+    flex-shrink:0;
+    // 禁止被压缩，防止空间不足时换行或变窄 
+}
+// 导航里的所有链接
+.nav a{
+    text-decoration: none;
+    // 去掉超链接默认下划线
+    color: #333;
+    // 文字颜色深灰
+    margin: 0 12px;
+    // 每个链接左右留出12px间距
+    font-size: 14px;
+    // 字号14px
+    white-space: nowrap;
+    // 强制链接文字不换行
+    flex-shrink:0;
+    // 禁止被压缩
+}
+// 搜索框外层容器
+.search-box{
+    display: flex;
+    // 让输入框和按钮也横向排列
+    align-items: center;
+    // 垂直居中对齐
+    margin-left:30px;
+    // 搜索框离前面文字20px间距
+    flex-shrink: 0;
+    // 禁止被压缩
+}
+// 搜索输入框
+.search-box input{
+    width: 160px;
+    // 限制输入框宽度，避免把导航挤换行
+    height: 30px;
+    // 高度30px
+    padding: 0 8px;
+    // 左右内边距8培训，文字不贴边
+    border:1px solid#ccc;
+    // 1px浅灰边框
+    // outline: none;
+    // 去掉点击时的边框
+    font-size:14px;
+    // 输入框文字大小
+}
+// 搜索按钮
+.search-box button{
+    height: 30px;
+    // 与输入框同高，保持对齐
+    padding: 0 12px;
+    // 左右内边距12px
+    margin-left: 5px;
+    // 和输入框之间留5px空隙
+    border: 1px solid#ccc;
+    // 1px浅灰边框
+    background-color: #f5f5f5;
+    // 浅灰背景色
+    cursor:pointer;
+    // 鼠标移上去变成小手
+    font-size: 14px;
+    // 按钮文字大小
+}
+// 鼠标悬停按钮颜色
+.search-box button:hover{
+    background-color: #e8e8e8;
+}
+// 鼠标悬停再链接上时变色
+.nav a:hover{
+    color: #cf0a2c;
+}
+// 鼠标移到某文字时，光标变成小手
+.tm{
+    cursor: pointer;
+}
+// 整个页面的背景颜色
+body{
+    background-color: #f5f5f5;
+    // 页面背景设为浅灰色
+}
+// 导航栏整体容器
+.nav{
+    height: 60px;
+    // 固定高度60px
+    padding: 0 40px;
+    // 上下内边距0，左右内边距40px(让内容左右留白)
+    background-color: #ffffff;
+    // 导航栏背景为纯白色
+    border-bottom: 1px solid#eaeaea;
+    // 底部加一条1px的浅灰色分割线
+}
+// 修正上一条代码：原先给Logo隐藏了自带文字
+.logo{
+    font-size: 0;
+    // 把原本div里的字大小设为0，隐藏原文字
+}
+// logo第二行：VMALL（红色大字）
+.logo::before{
+    content:"VMALL";
+    // 用伪元素生成文字 VMALL
+    color: #cf0a2c;
+    // 华为红色
+    font-size: 20px;
+    // 字号20px
+    font-weight: bold;
+    // 加粗
+    letter-spacing: 1px;
+    // 字母之间留1px间距
+}
+// logo第二行：华为商城（灰色小字）
+.logo::after{
+    content: "华为商城";
+    //用伪元素生成文字 华为商城 
+    color: #666666;
+    // 深灰色
+    font-size: 10px;
+    // 字号10px
+    letter-spacing: 4px;
+    // 字间距拉开4px
+    margin-top: 2px;
+    // 和VMALL之间留2px空隙
+}
+// 顶图变大
+.tp{
+    display: block;
+    // 将元素设为块级元素，独占一行
+    width: 100%;
+    // 宽度沾满父容器的100%
+    max-width:1500px;
+    // 最大宽度限制为1500像素
+    height: 650px;
+    // 高度固定为650像素
+    margin: 0 auto;
+    // 上下外边距为0，左右自动（）实现水平居中
+}
+// 链接容器样式
+.sj-link{
+    display: block;
+    // 设为块级元素
+    text-align: left;
+    // 内部文字左对齐
+    text-decoration: none;
+    // 去除连接默认默认的下划线
+    margin-top: 20px;
+    // 顶部外边距20像素
+    text-decoration: none;
+    // 在次设置去除下划线
+}
+// 图片样式
+.sj{
+    display:block;
+    // 设为块级元素
+    width: 100%;
+    // 宽度沾满100%
+    max-width:260px;
+    // 最大宽度260像素
+    height: auto;
+    // 高度自适应，保持图片比例
+    margin-left: 35px;
+    // 做外边距35像素
+    margin-top: 20px;
+    // 顶部外摆边距20像素
+}
+// 文字标题
+.sj-text{
+    display: block;
+    // 设为块级元素
+    margin-top: 10px;
+    // 顶部外边距10像素
+    margin-left: 120px;
+    // 做外边距120像素
+    color: #333;
+    // 文字颜色为深灰色
+    font-size: 16px;
+    // 字体大小16像素
+    letter-spacing: 1px;
+    // 字间距增加1像素
+    text-align: left;
+    // 文字左对齐
+    font-weight: bold;
+    // 字体加粗
+}
+// 文字悬停状态
+.sj-text:hover{
+    text-decoration: underline;
+    // 鼠标悬停时显示下划线
+}
+// 另一个链接容器样式
+.sj-link{
+    display: inline-block;
+    // 设为行内块元素（可与其他元素同行排列）
+    vertical-align: top;
+    // 顶部对齐
+    margin-right: 30px;
+    // 右外边距30像素
+}
+// 第一组图片容器样式
+.ot{
+    display: inline-block;
+    // 设为行内块元素（允许与其它块同行排列）
+    width: 260px;
+    // 快读固定为260像素
+    height: auto;
+    // 高度自适应，保持图片原比例
+    margin-left: 35px;
+    // 坐外边距35像素
+    margin-top: 20px;
+    // 顶部外边距20像素
+}
+// 第一组图片下方的文字说明样式
+.ot-text{
+    display: block;
+    // 设为i块级元素，独占一行
+    margin-left: 60px;
+    // 左外边距60像素
+    margin-top: 10px;
+    // 顶部外边距10像素
+    color: #333;
+    // 文字颜色为深灰色
+    font-size: 16px;
+    // 字体大小16像素
+    letter-spacing: 1px;
+    // 字间距1像素
+    font-weight: bold;
+    // 字体加粗
+}
+// 第一组文字悬停样式
+.ot-text:hover{
+    text-decoration: underline;
+    // 鼠标悬停时显示下划线
+}
+// 连接容器通用布局样式
+.sj-link{
+    display: inline-block;
+    // 设为行内块元素
+    vertical-align: top;
+    // 顶部对齐（保证同行元素顶部对齐）
+    margin-right: 30px;
+    // 右外边距30像素（控制元素横向间距）
+}
+// 第二组图片容器样式
+.sb{
+    display: inline-block;
+    // 设为行内块元素
+    width: 260px;
+    // 宽度固定为260像素
+    height: auto;
+    // 高度自适应
+    margin-left: 35px;
+    // 左外边距35像素
+    margin-top: 20px;
+    // 顶部外边距20像素
+}
+// 第二组图片下方文字的说明样式
+.sb-text{
+    display: block;
+    // 设为块元素
+    margin-left: 60px;
+    // 左外边距60像素
+    margin-top: 10px;
+    // 顶部外边距10像素
+    color: #333;
+    // 文字颜色为深灰色
+    font-size: 16px;
+    // 字体大小16像素
+    letter-spacing: 1px;
+    // 字间距1像素
+    font-weight: bold;
+    // 字体加粗
+}
+// 第二组文字悬停样式
+.sb-text:hover{
+    text-decoration: underline;
+    // 鼠标悬停显示下划线
+}
+// 链接通用布局样式
+.sj-link{
+    display: inline-block;
+    // 设为行内块元素
+    vertical-align: top;
+    // 顶部对齐
+    margin-right: 30px;
+    // 右外边距30像素
+}
+// 第三组图片容器样式
+.ej{
+    display: inline-block;
+    // 设为行内块元素（可多列同行排列）
+    width: 260px;
+    // 高度固定为260像素
+    height: auto;
+    // 高度自适应，保持原比例
+    margin-left: 35px;
+    // 左外边距35像素
+    margin-top: 20px;
+    // 顶部外边距20像素
+}
+// 第三组图片下方的文字样式说明
+.ej-text{
+    display: block;
+    // 设为块级元素，独占一行
+    margin-left: 60px;
+    // 左外边距60像素
+    margin-top: 10px;
+    // 顶部外边距10像素
+    color: #333;
+    // 文字颜色为深灰色
+    font-size: 16px;
+    // 字体大小16像素
+    letter-spacing: 1px;
+    // 字间距1像素
+    font-weight: bold;
+    // 字体加粗
+}
+// 第三组文字悬停样式
+.ej-text:hover{
+    text-decoration: underline;
+    // 鼠标悬停时显示下划线
+}
+// 链接通用布局样式
+.sj-link{
+    display: inline-block;
+    // 设为行内块元素
+    vertical-align: top;
+    // 顶部对齐
+    margin-right: 15px;
+    // 右外边距15像素
+}
+// 第四组图片容器样式
+.qy{
+    display: inline-block;
+    // 设为行内块元素
+    width: 260px;
+    // 宽度固定为260像素
+    height: auto;
+    // 高度自适应
+    margin-left: 35px;
+    // 左外边距35像素
+    margin-top: 20px;
+    // 顶部外边距20像素
+}
+// 第四组图片下方的文字说明样式
+.qy-text{
+    display: block;
+    // 设为块级元素
+    margin-left: 60px;
+    // 左外边距60像素
+    margin-top: 10px;
+    // 顶部外边距10像素
+    color: #333;
+    // 文字颜色为深灰色
+    font-size: 16px;
+    // 字体大小16像素
+    letter-spacing: 1px;
+    // 字间距1像素
+    font-weight: bold;
+    // 字体加粗
+}
+// 第四组文字悬停样式
+.qy-text:hover{
+    text-decoration: underline;
+    // 鼠标悬停时显示下划线
+}
+// 连接右侧间距微调
+.sj-link{
+    margin-right: 40px;
+    // 右外边距改为40像素
+}
+// 统一清除前面五组图片容器的左外边距
+.sj,.ot,.sb,.ej,.qy{
+    margin-left: 0;
+// 将上述五个类的左外边距全部重置为0
+}
+// 区块大标题样式
+.xp{
+    font-size: 36px;
+ // 字体大小36像素
+    font-weight: bold;
+  // 字体加粗
+    margin-left: 60px;
+ // 左外边距60像素
+    margin-top: 30px;
+// 顶部外边距30像素
+    margin-bottom:20px;
+// 底部外边距20像素
+    display: block;
+// 设为块级元素
+    cursor:default;
+// 鼠标默认指针
+}
+// 页面平滑滚动设置
+html{
+    scroll-behavior: smooth;
+// 锚点跳转时平滑滚动，而非瞬间跳转
+}
+// 新板块/区块布局样式
+.new-section{
+    display: flex;
+// 使用弹性盒布局
+    align-items: flex-start;
+// 子元素顶部对齐
+    padding: 40px 20px 40px 20px;
+// 内边距：上40、右20、下40、左20像素
+    gap: 0px;
+//子元素之间的间距为0
+}
+// 产品列表容器样式
+.product-list{
+    display: grid !important;
+// 强制使用网格布局
+    grid-template-columns: repeat(2,1fr) !important;
+// 强制分成2列，每列宽度相等（1fr）
+    gap: 20px !important;
+// 强制设置网格行列间距为20像素
+    margin:0!important;
+// 强制清除外边距
+    padding: 0 !important;
+// 强制清除内边距
+    padding-left: 0 !important;
+// 强制清除左内边距
+    padding-right:0 !important ;
+// 强制清除右内边距
+    justify-content:start !important;
+// 网格整体靠左（起始位置）对齐
+}
+// 单个产品项样式
+.product-item{
+    width: auto !important;
+// 宽度自适应（强制覆盖固定宽度）
+    text-align: center;
+// 内部内容居中对齐
+}
+// 产品项内的图片样式
+.product-item img {
+    width: 100%;  
+// 图片宽度占满父容器100%
+    height: 100px; 
+// 图片高度固定为100像素
+    object-fit: contain;
+// 保持图片比例缩放，完整显示在容器内（不裁剪）
+    display: block;
+// 设为块级元素（消除图片底部默认空隙）
+    margin: 0 auto 8px;
+// 外边距：上0、左右自动居中下8像素
+}
+// 产品项鼠标悬停时的图片样式
+.product-item:hover img {
+    text-align: center;
+// 文本居中
+}
+// 产品名称样式
+.p-name {
+    font-size: 14px;
+// 字体大小14像素
+    color: #333;
+// 文字深灰色
+    margin-bottom: 6px;
+// 底部外边距6像素
+    white-space: nowrap;
+// 强制不换行
+    overflow: hidden;
+// 超出部分隐藏
+    text-overflow: ellipsis; 
+// 文字超出时显示省略号（...）
+}
+// 产品价格样式
+.p-price {
+    font-size: 13px;
+// 字体大小13像素
+    color: #666;
+// 文字中灰色
+}
+// 滚动盒子/展示框样式
+.scroll-box{
+    width: 650px;
+// 宽度固定650像素
+    height: 360px;
+// 高度固定360像素
+    margin: 30px 0 30px 180px !important;
+    // 强制外边距：上30、右0、下30、左180像素
+    border: 6px solid#1a3fd6;
+// 6像素蓝色实线边框    
+    overflow-y:scroll;
+// 垂直方向内容超出时显示滚动条
+    padding: 15px;
+// 内边距15像素
+    background-color: #fff;
+// 背景颜色为纯白色
+    padding-left: 0 !important;
+// 强制左内边距为0
+    padding-right: 100px !important;
+// 强制右内边距100像素
+}
+// 产品名称与价格鼠标样式
+.p-name,.p-price{
+    cursor: pointer;
+// 鼠标移入时变成手型，提示可点击
+}
+// 单个产品项鼠标样式
+.product-item{
+    cursor: pointer;
+// 鼠标移入时变成手型
+}
+// 产品名称悬停样式
+.p-name:hover,
+.p-name:hover{
+    text-decoration: underline;
+// 鼠标悬停时文字加下划线
+    cursor: pointer;
+//手型光标
+}
+// 产品名称悬停样式再次定义
+.p-name:hover{
+    text-decoration: underline;
+    // 鼠标悬停时文字加下划线
+}
